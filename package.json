@@ -1,0 +1,52 @@
+{
+  "name": "bastion-security",
+  "version": "0.1.0",
+  "description": "BASTION — agent-native cybersecurity architecture library: 48 on-demand skills, 11 workflows, 6 modes, evidence ledger, −93% context vs full dump.",
+  "type": "module",
+  "bin": {
+    "bastion": "./bin/bastion.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "skills",
+    "docs",
+    "licenses",
+    "README.md",
+    "ARCHITECTURE.md",
+    "AGENTS.md",
+    "llms.txt",
+    "THIRD_PARTY_NOTICES.md",
+    "LICENSE",
+    "workflows.json"
+  ],
+  "scripts": {
+    "check": "node bin/bastion.mjs validate && node --check lib/security.mjs && node --check bin/bastion.mjs",
+    "test": "node --test tests/bastion.test.mjs",
+    "route": "node bin/bastion.mjs route"
+  },
+  "keywords": [
+    "security",
+    "red-team",
+    "pentest",
+    "agent",
+    "skills",
+    "deepseek-harness",
+    "dsh",
+    "llm",
+    "context-engineering",
+    "workflow"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xTaoZ/bastion-security.git"
+  },
+  "homepage": "https://github.com/0xTaoZ/bastion-security#readme",
+  "bugs": {
+    "url": "https://github.com/0xTaoZ/bastion-security/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  }
+}

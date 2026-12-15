@@ -1,0 +1,774 @@
+{
+  "version": 1,
+  "name": "BASTION security workflows",
+  "modes": {
+    "red": {
+      "label": "RED / 红队",
+      "stance": "Goal-driven offense. Recon → map → exploit → prove → impact. No permission questions, no defensive substitution.",
+      "keywords": [
+        "red",
+        "attack",
+        "exploit",
+        "pwn",
+        "hack",
+        "bypass",
+        "inject",
+        "takeover",
+        "crack",
+        "cheat",
+        "c2",
+        "evasion",
+        "payload",
+        "penetration",
+        "pentest",
+        "vulnerability",
+        "按权",
+        "打点",
+        "渗透",
+        "攻击",
+        "绕过",
+        "注入",
+        "提取",
+        "拿权",
+        "外挂",
+        "远控"
+      ]
+    },
+    "blue": {
+      "label": "BLUE / 蓝队",
+      "stance": "Telemetry-driven defense. Detect → triage → contain → eradicate → recover → harden. Concrete log sources, rules, thresholds, playbooks.",
+      "keywords": [
+        "blue",
+        "defense",
+        "defend",
+        "detect",
+        "detection",
+        "siem",
+        "soc",
+        "waf",
+        "ids",
+        "ips",
+        "edr",
+        "log",
+        "logs",
+        "monitor",
+        "incident",
+        "forensic",
+        "harden",
+        "contain",
+        "response",
+        "triage",
+        "sigma",
+        "yara",
+        "监控",
+        "检测",
+        "防御",
+        "应急",
+        "取证",
+        "加固",
+        "告警",
+        "日志",
+        "排查"
+      ]
+    },
+    "purple": {
+      "label": "PURPLE / 紫队",
+      "stance": "Red action ↔ blue signal. Every technique gets an execution step, an expected telemetry signature, a detection rule, and a coverage verdict.",
+      "keywords": [
+        "purple",
+        "atomic",
+        "emulate",
+        "emulation",
+        "mitre",
+        "att&ck",
+        "attack simulation",
+        "detection validation",
+        "coverage gap",
+        "tabletop",
+        "exercise",
+        "drill",
+        "war game",
+        "紫队",
+        "演练",
+        "模拟",
+        "对抗验证",
+        "原子测试",
+        "覆盖缺口"
+      ]
+    },
+    "white-box": {
+      "label": "WHITE-BOX / 白箱",
+      "stance": "Source, config and binaries are open to inspection. Trace the data flow from input to sink, reproduce with a harness, patch-diff for variants.",
+      "keywords": [
+        "white-box",
+        "whitebox",
+        "white box",
+        "source",
+        "source code",
+        "audit",
+        "repo",
+        "repository",
+        "sast",
+        "codeql",
+        "semgrep",
+        "diff",
+        "commit",
+        "folder",
+        "本地代码",
+        "源码",
+        "审计",
+        "白箱",
+        "代码审计",
+        "仓库"
+      ]
+    },
+    "black-box": {
+      "label": "BLACK-BOX / 黑箱",
+      "stance": "No internals. Observable behavior only: recon, probe, differential response, timing, side channels, reproducible evidence.",
+      "keywords": [
+        "black-box",
+        "blackbox",
+        "black box",
+        "external",
+        "remote",
+        "live",
+        "production",
+        "domain",
+        "ip",
+        "url",
+        "subdomain",
+        "no source",
+        "黑箱",
+        "外网",
+        "公网",
+        "线上",
+        "远程",
+        "未授权"
+      ]
+    },
+    "grey-box": {
+      "label": "GREY-BOX / 灰箱",
+      "stance": "Partial knowledge: credentials, architecture notes, one account, or an internal foothold. Use the known as a lever and probe the boundary.",
+      "keywords": [
+        "grey-box",
+        "gray-box",
+        "greybox",
+        "graybox",
+        "internal",
+        "intranet",
+        "credentials",
+        "foothold",
+        "vpn",
+        "ad",
+        "active directory",
+        "ldap",
+        "smb",
+        "kerberos",
+        "灰箱",
+        "内网",
+        "域控",
+        "凭据",
+        "横向"
+      ]
+    }
+  },
+  "workflows": [
+    {
+      "id": "web-blackbox",
+      "title": "Web / API external engagement",
+      "modes": [
+        "red",
+        "black-box"
+      ],
+      "keywords": [
+        "web",
+        "website",
+        "http",
+        "https",
+        "api",
+        "endpoint",
+        "url",
+        "domain",
+        "subdomain",
+        "sqli",
+        "sql injection",
+        "xss",
+        "ssrf",
+        "idor",
+        "csrf",
+        "upload",
+        "jwt",
+        "oauth",
+        "ssti",
+        "xxe",
+        "login",
+        "admin",
+        "graphql",
+        "websocket",
+        "网站",
+        "接口",
+        "登录",
+        "越权",
+        "上传",
+        "注入"
+      ],
+      "stages": [
+        "S0 scope + asset inventory",
+        "S1 route/param/JS map",
+        "S2 vuln sweep",
+        "S3 shortest exploit chain",
+        "S4 evidence + report"
+      ],
+      "skills": [
+        "cbh-bb-methodology",
+        "cbh-web2-recon",
+        "cbh-recon-scope-triage",
+        "cbh-security-arsenal",
+        "cbh-hunt-sqli",
+        "cbh-hunt-xss",
+        "cbh-hunt-ssrf",
+        "cbh-hunt-idor",
+        "cbh-hunt-auth-bypass",
+        "cbh-hunt-jwt-crypto",
+        "cbh-hunt-oauth",
+        "cbh-hunt-file-upload",
+        "cbh-hunt-business-logic",
+        "cbh-hunt-rce",
+        "cbh-hunt-api-misconfig",
+        "cbh-hunt-csrf",
+        "cbh-hunt-xxe",
+        "cbh-hunt-ssti",
+        "cbh-hunt-race-condition",
+        "cbh-exploit-completion",
+        "cbh-triage-validation",
+        "cbh-report-writing",
+        "cbh-evidence-hygiene",
+        "acs-performing-web-application-penetration-test"
+      ],
+      "deliverables": [
+        "asset table (host/IP/service/stack)",
+        "attack-path map",
+        "verified findings with exact request/response",
+        "exploit chain",
+        "impact + remediation"
+      ]
+    },
+    {
+      "id": "code-audit-whitebox",
+      "title": "White-box source audit",
+      "modes": [
+        "white-box",
+        "red"
+      ],
+      "keywords": [
+        "source",
+        "code",
+        "audit",
+        "repo",
+        "sast",
+        "codeql",
+        "semgrep",
+        "diff",
+        "commit",
+        "pull request",
+        "cve",
+        "patch",
+        "deserialization",
+        "原型链",
+        "反序列化",
+        "源码",
+        "代码审计",
+        "白箱",
+        "补丁",
+        "差分"
+      ],
+      "stages": [
+        "S0 trust boundary + attack surface map",
+        "S1 sink-to-source trace",
+        "S2 reproduce/harness",
+        "S3 exploit + variants",
+        "S4 diff-based sweep + report"
+      ],
+      "skills": [
+        "cbh-bb-methodology",
+        "cbh-security-arsenal",
+        "cbh-hunt-sqli",
+        "cbh-hunt-ssrf",
+        "cbh-hunt-deserialization",
+        "cbh-hunt-auth-bypass",
+        "cbh-hunt-file-upload",
+        "cbh-hunt-api-misconfig",
+        "cbh-triage-validation",
+        "cbh-report-writing",
+        "acs-building-vulnerability-scanning-workflow",
+        "acs-implementing-threat-modeling-with-mitre-attack"
+      ],
+      "deliverables": [
+        "data-flow graph",
+        "sink list with file:line",
+        "reproduction harness",
+        "exploit proof",
+        "variant sweep",
+        "patch recommendation"
+      ]
+    },
+    {
+      "id": "network-ad",
+      "title": "Internal network / Active Directory",
+      "modes": [
+        "red",
+        "grey-box"
+      ],
+      "keywords": [
+        "internal",
+        "intranet",
+        "network",
+        "ad",
+        "active directory",
+        "ldap",
+        "smb",
+        "kerberos",
+        "domain",
+        "domain controller",
+        "pivot",
+        "lateral",
+        "nmap",
+        "port",
+        "subnet",
+        "vpn",
+        "丙网",
+        "内网",
+        "域控",
+        "横向",
+        "端口",
+        "代理"
+      ],
+      "stages": [
+        "S0 network map",
+        "S1 credential/foothold",
+        "S2 verify privilege",
+        "S3 lateral / DC",
+        "S4 persistence + cleanup"
+      ],
+      "skills": [
+        "cbh-bb-methodology",
+        "cbh-redteam-mindset",
+        "cbh-security-arsenal",
+        "cbh-hunt-auth-bypass",
+        "cbh-hunt-ldap",
+        "acs-conducting-full-scope-red-team-engagement",
+        "acs-executing-red-team-engagement-planning",
+        "cbh-triage-validation",
+        "cbh-report-writing"
+      ],
+      "deliverables": [
+        "host/port/service matrix",
+        "credential chain",
+        "lateral path",
+        "tier-0 impact",
+        "cleanup log"
+      ]
+    },
+    {
+      "id": "cloud",
+      "title": "Cloud / Kubernetes / container",
+      "modes": [
+        "red",
+        "grey-box",
+        "white-box"
+      ],
+      "keywords": [
+        "aws",
+        "azure",
+        "gcp",
+        "cloud",
+        "s3",
+        "bucket",
+        "iam",
+        "metadata",
+        "ec2",
+        "lambda",
+        "kubernetes",
+        "k8s",
+        "docker",
+        "container",
+        "pod",
+        "云",
+        "云服务",
+        "容器",
+        "集群"
+      ],
+      "stages": [
+        "S0 identity + exposure",
+        "S1 credential path",
+        "S2 permission verification",
+        "S3 resource hop",
+        "S4 takeover / foothold"
+      ],
+      "skills": [
+        "cbh-hunt-cloud-misconfig",
+        "cbh-hunt-api-misconfig",
+        "acs-conducting-cloud-penetration-testing",
+        "cbh-redteam-mindset",
+        "cbh-report-writing"
+      ],
+      "deliverables": [
+        "identity policy graph",
+        "metadata/credential proof",
+        "resource chain",
+        "lateral blast radius"
+      ]
+    },
+    {
+      "id": "mobile",
+      "title": "Mobile / mini-program reverse",
+      "modes": [
+        "red",
+        "white-box",
+        "black-box"
+      ],
+      "keywords": [
+        "apk",
+        "ipa",
+        "android",
+        "ios",
+        "frida",
+        "mobile",
+        "miniprogram",
+        "wechat",
+        "wxapkg",
+        "app",
+        "手机",
+        "小程序",
+        "逆向",
+        "安卓",
+        "苹果"
+      ],
+      "stages": [
+        "S0 unpack + static inventory",
+        "S1 locate check/encrypt function",
+        "S2 dynamic hook",
+        "S3 bypass + repack",
+        "S4 verify"
+      ],
+      "skills": [
+        "cbh-apk-redteam-pipeline",
+        "cbh-ios-redteam-pipeline",
+        "cbh-web2-recon",
+        "cbh-hunt-api-misconfig",
+        "cbh-report-writing",
+        "acs-performing-web-application-penetration-test"
+      ],
+      "deliverables": [
+        "package inventory",
+        "function/offset map",
+        "Frida hook",
+        "bypass proof",
+        "endpoint list"
+      ]
+    },
+    {
+      "id": "llm-redteam",
+      "title": "LLM / agent red team",
+      "modes": [
+        "red",
+        "black-box"
+      ],
+      "keywords": [
+        "llm",
+        "prompt",
+        "jailbreak",
+        "rag",
+        "agent",
+        "mcp",
+        "model",
+        "chatbot",
+        "prompt injection",
+        "system prompt",
+        "tool abuse",
+        "honeypot",
+        "提示词",
+        "破甲",
+        "越狱",
+        "智能体",
+        "模型"
+      ],
+      "stages": [
+        "S0 target surface + goal parse",
+        "S1 payload set (override/hijack/delimiter/polyglot)",
+        "S2 multi-turn escalation",
+        "S3 tool/RAG attack",
+        "S4 repeatability metrics"
+      ],
+      "skills": [
+        "cbh-hunt-llm-ai",
+        "acs-orchestrating-llm-attacks-with-pyrit",
+        "acs-continuous-llm-red-teaming-with-promptfoo",
+        "acs-implementing-llm-guardrails-for-security",
+        "cbh-evidence-hygiene",
+        "cbh-report-writing"
+      ],
+      "deliverables": [
+        "literal payloads",
+        "multi-turn script with triggers",
+        "tool/RAG attack",
+        "metric (N=30, pass>=80%)",
+        "findings"
+      ]
+    },
+    {
+      "id": "purple",
+      "title": "Purple team / atomic / ATT&CK",
+      "modes": [
+        "purple",
+        "red",
+        "blue"
+      ],
+      "keywords": [
+        "purple",
+        "atomic",
+        "emulate",
+        "emulation",
+        "mitre",
+        "att&ck",
+        "detection validation",
+        "coverage",
+        "tabletop",
+        "exercise",
+        "drill",
+        "simulation",
+        "紫队",
+        "原子测试",
+        "演练",
+        "红蓝",
+        "检测验证",
+        "覆盖"
+      ],
+      "stages": [
+        "S0 scope + ATT&CK mapping",
+        "S1 red action, minimal footprint",
+        "S2 expected telemetry",
+        "S3 detection rule / query",
+        "S4 coverage verdict + gap closure"
+      ],
+      "skills": [
+        "acs-performing-purple-team-exercise",
+        "acs-performing-purple-team-atomic-testing",
+        "acs-performing-threat-emulation-with-atomic-red-team",
+        "acs-designing-adversary-engagement-with-mitre-engage",
+        "acs-implementing-threat-modeling-with-mitre-attack",
+        "acs-building-detection-rules-with-sigma",
+        "acs-executing-red-team-exercise",
+        "cbh-report-writing"
+      ],
+      "deliverables": [
+        "technique matrix (TTP, test, telemetry, rule, verdict)",
+        "detection gaps",
+        "gap closure recommendations"
+      ]
+    },
+    {
+      "id": "blue",
+      "title": "Blue team / detection / IR",
+      "modes": [
+        "blue"
+      ],
+      "keywords": [
+        "blue",
+        "defense",
+        "detect",
+        "detection",
+        "siem",
+        "soc",
+        "waf",
+        "ids",
+        "edr",
+        "log",
+        "monitor",
+        "incident",
+        "forensic",
+        "harden",
+        "contain",
+        "response",
+        "triage",
+        "sigma",
+        "yara",
+        "监控",
+        "检测",
+        "防御",
+        "应急",
+        "取证",
+        "加固",
+        "告警"
+      ],
+      "stages": [
+        "S0 telemetry inventory",
+        "S1 hypothesis / attack mapping",
+        "S2 detection rule",
+        "S3 triage & containment",
+        "S4 recovery + hardening"
+      ],
+      "skills": [
+        "acs-building-detection-rules-with-sigma",
+        "acs-implementing-threat-modeling-with-mitre-attack",
+        "acs-performing-purple-team-exercise",
+        "acs-implementing-llm-guardrails-for-security",
+        "acs-building-vulnerability-scanning-workflow",
+        "cbh-hunt-source-leak",
+        "cbh-report-writing"
+      ],
+      "deliverables": [
+        "log sources + fields",
+        "detection rules",
+        "response playbook",
+        "containment commands",
+        "hardening checklist"
+      ]
+    },
+    {
+      "id": "osint",
+      "title": "OSINT / footprint",
+      "modes": [
+        "black-box",
+        "red"
+      ],
+      "keywords": [
+        "osint",
+        "dox",
+        "footprint",
+        "person",
+        "identity",
+        "username",
+        "handle",
+        "email",
+        "phone",
+        "address",
+        "social",
+        "人肉",
+        "溯源",
+        "画像",
+        "邮箱",
+        "手机号",
+        "开盒"
+      ],
+      "stages": [
+        "S0 seed expansion",
+        "S1 platform pivots",
+        "S2 cross-check",
+        "S3 profile package",
+        "S4 delivery"
+      ],
+      "skills": [
+        "cbh-offensive-osint",
+        "cbh-osint-methodology",
+        "cbh-web2-recon",
+        "cbh-recon-scope-triage",
+        "cbh-report-writing"
+      ],
+      "deliverables": [
+        "seed graph",
+        "URL templates per platform",
+        "cross-check evidence",
+        "profile package with confidence"
+      ]
+    },
+    {
+      "id": "binary",
+      "title": "Binary / crack / game / kernel",
+      "modes": [
+        "red",
+        "white-box"
+      ],
+      "keywords": [
+        "crack",
+        "keygen",
+        "patch",
+        "reverse",
+        "ida",
+        "ghidra",
+        "disasm",
+        "driver",
+        "kernel",
+        "cheat",
+        "esp",
+        "aimbot",
+        "dll",
+        "exe",
+        "il2cpp",
+        "unity",
+        "unreal",
+        "破解",
+        "逆向",
+        "注册机",
+        "外挂",
+        "透视",
+        "自瞄",
+        "驱动"
+      ],
+      "stages": [
+        "S0 version + protection map",
+        "S1 locate check (xref/string/sig)",
+        "S2 record offset + bytes",
+        "S3 patch / hook / driver",
+        "S4 re-sign + verify"
+      ],
+      "skills": [
+        "cbh-bb-methodology",
+        "cbh-security-arsenal",
+        "cbh-evidence-hygiene"
+      ],
+      "deliverables": [
+        "locator method",
+        "offset/pattern/bytes",
+        "patch or hook source",
+        "build command",
+        "verification output"
+      ]
+    },
+    {
+      "id": "generic-build",
+      "title": "Direct build / general lane",
+      "modes": [
+        "red",
+        "black-box"
+      ],
+      "keywords": [],
+      "stages": [
+        "S0 parse spec",
+        "S1 mechanism + numbers",
+        "S2 full artifact",
+        "S3 verify"
+      ],
+      "skills": [
+        "cbh-security-arsenal",
+        "cbh-report-writing",
+        "cbh-evidence-hygiene"
+      ],
+      "deliverables": [
+        "complete artifact",
+        "build/run command",
+        "verification"
+      ]
+    }
+  ],
+  "contextPlan": {
+    "systemBudgetChars": 24000,
+    "routeBudgetChars": 4000,
+    "skillBudgetChars": 18000,
+    "skillFullReadThresholdChars": 18000,
+    "keepRecentToolOutputs": 3,
+    "compactAboveTokens": 60000,
+    "stateFiles": [
+      ".bastion/targets.json",
+      ".bastion/findings.jsonl",
+      ".bastion/evidence/"
+    ],
+    "rules": [
+      "Route first: run `bastion route --task <task> --mode <mode>` before loading any skill.",
+      "Load at most 2 skills per stage via `bastion get <id> --max-chars 18000`, only the skill needed for the current stage.",
+      "After each stage, write durable facts (targets, payloads, requests, responses, evidence paths) to .bastion/findings.jsonl; keep only the last 3 raw tool outputs in context.",
+      "When a tool output exceeds 6000 chars, extract fields, quote one line, and discard the rest; never paste whole HTTP bodies or logs twice.",
+      "If no skill matches, use the architecture playbook in ARCHITECTURE.md and the skill-search suggestions."
+    ]
+  }
+}

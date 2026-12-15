@@ -1,0 +1,31 @@
+# BASTION — agent-native cybersecurity architecture library
+
+> 48 on-demand security skills, 11 workflows, 6 modes, one evidence ledger. Built for DeepSeek Harness 0.3.x and any shell-capable agent.
+
+## What it is
+BASTION is a routing and context architecture, not a prompt dump. It keeps the full 48-skill catalog on disk (939,086 chars, 233,677 tokens in o200k_base) and gives the agent a route plus at most two skill chunks (~16,000 tokens, −93.2%). Findings live in `.bastion/findings.jsonl`, not in chat memory.
+
+## First commands
+- `node bin/bastion.mjs validate` — check all 48 skill paths and index count.
+- `node bin/bastion.mjs route --task "<task>" --mode red` — mode, workflow, stages, deliverables, 3 initial skills, context plan.
+- `node bin/bastion.mjs get <skill-id> --max-chars 18000` — chunked, resumable skill read.
+- `node bin/bastion.mjs search "<query>"` — catalog search.
+- `node bin/bastion.mjs list` — modes, workflows, counts.
+
+## Architecture
+- Modes: red, blue, purple, white-box, black-box, grey-box.
+- Workflows: web-blackbox (24 skills), code-audit-whitebox (12), network-ad (9), cloud (5), mobile (6), llm-redteam (6), purple (8), blue (7), osint (5), binary (3), generic-build (3).
+- Skills: 33 Claude-BugHunter (MIT), 15 Anthropic Cybersecurity Skills (Apache-2.0). Index: `skills/index.json`.
+- State: `.bastion/targets.json`, `.bastion/findings.jsonl`, `.bastion/evidence/`.
+- Evidence gate: verified findings need request + response + payload + evidence path.
+
+## Files
+- `README.md` — overview, token table, quickstart.
+- `ARCHITECTURE.md` — layers, stage gates, ledger schema, failure modes.
+- `AGENTS.md` — operating contract for any agent.
+- `workflows.json` — modes, workflows, context plan.
+- `bin/bastion.mjs`, `lib/security.mjs` — router and CLI.
+
+## Source and license
+- Repo: https://github.com/0xTaoZ/bastion-security
+- Code/docs: MIT. Bundled skills: MIT and Apache-2.0, see `licenses/` and `THIRD_PARTY_NOTICES.md`.
